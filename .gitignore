@@ -1,0 +1,14 @@
+﻿.env
+*.htpasswd
+.htpasswd
+*.crt
+*.key
+*.pem
+ssl/
+auth/
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
