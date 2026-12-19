@@ -1,4 +1,3 @@
-﻿limit_req_zone $binary_remote_addr zone=edge_limit:10m rate=2r/s;
 
 server {
     listen 80;
@@ -14,10 +13,9 @@ server {
     ssl_certificate_key /etc/nginx/ssl/privkey.pem;
 
     client_max_body_size 10M;
-    add_header X-UAS-Group "Mandiri 2505110001" always;
+    add_header X-UAS-Group "Mandiri 2505110014" always;
 
     location / {
-        limit_req zone=edge_limit burst=2 nodelay;
         limit_req_status 429;
         proxy_pass http://dashboard:8000;
         proxy_set_header Host $host;
@@ -35,7 +33,6 @@ server {
     }
 
     location /api/detect-faces {
-        limit_req zone=edge_limit burst=2 nodelay;
         limit_req_status 429;
         proxy_pass http://${JETSON_VPN_IP};
         proxy_set_header Host $host;
@@ -45,7 +42,6 @@ server {
     }
 
     location = /api/logs {
-        limit_req zone=edge_limit burst=2 nodelay;
         limit_req_status 429;
         proxy_pass http://${JETSON_VPN_IP};
         proxy_set_header Host $host;
